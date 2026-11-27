@@ -1,0 +1,1327 @@
+
+=================================================================
+FILE: DSDT.dsl
+TOTAL LINES: 16433
+=================================================================
+
+[ACPI HEADER]
+1: /*
+2:  * Intel ACPI Component Architecture
+3:  * AML/ASL+ Disassembler version 20251212 (32-bit version)
+4:  * Copyright (c) 2000 - 2025 Intel Corporation
+5:  * 
+6:  * Disassembling to symbolic ASL+ operators
+7:  *
+8:  * Disassembly of DSDT.aml
+9:  *
+10:  * Original Table Header:
+11:  *     Signature        "DSDT"
+12:  *     Length           0x00010D9A (69018)
+13:  *     Revision         0x02
+14:  *     Checksum         0x5E
+15:  *     OEM ID           "LENOVO"
+16:  *     OEM Table ID     "TP-R07  "
+17:  *     OEM Revision     0x00002310 (8976)
+18:  *     Compiler ID      "INTL"
+19:  *     Compiler Version 0x20141107 (538185991)
+20:  */
+21: DefinitionBlock ("", "DSDT", 2, "LENOVO", "TP-R07  ", 0x00002310)
+22: {
+23:     External (_PR_.CFGD, FieldUnitObj)
+24:     External (_PR_.CLVL, FieldUnitObj)
+25:     External (_PR_.ELNG, FieldUnitObj)
+
+[DEVICE BLOCKS]
+
+--- POWER: Device (EC) Lines 3895-6296 ---
+3895:                 Device (EC)
+3896:                 {
+3897:                     Name (_HID, EisaId ("PNP0C09") /* Embedded Controller Device */)  // _HID: Hardware ID
+3898:                     Name (_UID, 0x00)  // _UID: Unique ID
+3899:                     Name (_GPE, 0x16)  // _GPE: General Purpose Events
+3900:                     Method (_REG, 2, NotSerialized)  // _REG: Region Availability
+3901:                     {
+3902:                         If ((Arg0 == 0x03))
+3903:                         {
+3904:                             \H8DR = Arg1
+3905:                         }
+3906:                     }
+3907: 
+3908:                     OperationRegion (ECOR, EmbeddedControl, 0x00, 0x0100)
+3909:                     Field (ECOR, ByteAcc, NoLock, Preserve)
+3910:                     {
+3911:                         HDBM,   1, 
+3912:                             ,   1, 
+3913:                             ,   1, 
+3914:                         HFNE,   1, 
+3915:                             ,   1, 
+3916:                             ,   1, 
+3917:                         HLDM,   1, 
+3918:                         Offset (0x01), 
+3919:                         BBLS,   1, 
+3920:                         BTCM,   1, 
+3921:                             ,   1, 
+3922:                             ,   1, 
+3923:                             ,   1, 
+3924:                         HBPR,   1, 
+3925:                         BTPC,   1, 
+3926:                         Offset (0x02), 
+3927:                         HDUE,   1, 
+3928:                             ,   4, 
+3929:                         SNLK,   1, 
+3930:                         Offset (0x03), 
+3931:                             ,   5, 
+3932:                         HAUM,   2, 
+3933:                         Offset (0x05), 
+3934:                         HSPA,   1, 
+3935:                         Offset (0x06), 
+3936:                         HSUN,   8, 
+3937:                         HSRP,   8, 
+3938:                         Offset (0x0C), 
+3939:                         HLCL,   8, 
+3940:                             ,   4, 
+3941:                         CALM,   1, 
+3942:                         Offset (0x0E), 
+3943:                         HFNS,   2, 
+3944:                         Offset (0x0F), 
+3945:                             ,   6, 
+3946:                         NULS,   1, 
+3947:                         Offset (0x10), 
+3948:                         HAM0,   8, 
+3949:                         HAM1,   8, 
+3950:                         HAM2,   8, 
+3951:                         HAM3,   8, 
+3952:                         HAM4,   8, 
+3953:                         HAM5,   8, 
+3954:                         HAM6,   8, 
+3955:                         HAM7,   8, 
+3956:                         HAM8,   8, 
+3957:                         HAM9,   8, 
+3958:                         HAMA,   8, 
+3959:                         HAMB,   8, 
+3960:                         HAMC,   8, 
+3961:                         HAMD,   8, 
+3962:                         HAME,   8, 
+3963:                         HAMF,   8, 
+3964:                         Offset (0x23), 
+3965:                         HANT,   8, 
+3966:                         Offset (0x26), 
+3967:                             ,   2, 
+3968:                         HANA,   2, 
+3969:                         Offset (0x27), 
+3970:                         Offset (0x28), 
+3971:                             ,   1, 
+3972:                         SKEM,   1, 
+3973:                         Offset (0x29), 
+3974:                         Offset (0x2A), 
+3975:                         HATR,   8, 
+3976:                         HT0H,   8, 
+3977:                         HT0L,   8, 
+3978:                         HT1H,   8, 
+3979:                         HT1L,   8, 
+3980:                         HFSP,   8, 
+3981:                             ,   6, 
+3982:                         HMUT,   1, 
+3983:                         Offset (0x31), 
+3984:                             ,   2, 
+3985:                         HUWB,   1, 
+3986:                             ,   3, 
+3987:                         VPON,   1, 
+3988:                         VRST,   1, 
+3989:                         HWPM,   1, 
+3990:                         HWLB,   1, 
+3991:                         HWLO,   1, 
+3992:                         HWDK,   1, 
+3993:                         HWFN,   1, 
+3994:                         HWBT,   1, 
+3995:                         HWRI,   1, 
+3996:                         HWBU,   1, 
+3997:                         HWLU,   1, 
+3998:                         Offset (0x34), 
+3999:                             ,   3, 
+4000:                         PIBS,   1, 
+4001:                             ,   3, 
+4002:                         HPLO,   1, 
+4003:                         Offset (0x36), 
+4004:                         HWAC,   16, 
+4005:                         HB0S,   7, 
+4006:                         HB0A,   1, 
+4007:                         HB1S,   7, 
+4008:                         HB1A,   1, 
+4009:                         HCMU,   1, 
+4010:                             ,   2, 
+4011:                         OVRQ,   1, 
+4012:                         DCBD,   1, 
+4013:                         DCWL,   1, 
+4014:                         DCWW,   1, 
+4015:                         HB1I,   1, 
+4016:                             ,   1, 
+4017:                         KBLT,   1, 
+4018:                         BTPW,   1, 
+4019:                         FNKC,   1, 
+4020:                         HUBS,   1, 
+4021:                         BDPW,   1, 
+4022:                         BDDT,   1, 
+4023:                         HUBB,   1, 
+4024:                         Offset (0x46), 
+4025:                             ,   1, 
+4026:                         BTWK,   1, 
+4027:                         HPLD,   1, 
+4028:                             ,   1, 
+4029:                         HPAC,   1, 
+4030:                         BTST,   1, 
+4031:                         Offset (0x47), 
+4032:                         HPBU,   1, 
+4033:                             ,   1, 
+4034:                         HBID,   1, 
+4035:                             ,   3, 
+4036:                         HBCS,   1, 
+4037:                         HPNF,   1, 
+4038:                             ,   1, 
+4039:                         GSTS,   1, 
+4040:                             ,   2, 
+4041:                         HLBU,   1, 
+4042:                         DOCD,   1, 
+4043:                         HCBL,   1, 
+4044:                         Offset (0x49), 
+4045:                         SLUL,   1, 
+4046:                         Offset (0x4C), 
+4047:                         HTMH,   8, 
+4048:                         HTML,   8, 
+4049:                         HWAK,   16, 
+4050:                         HMPR,   8, 
+4051:                             ,   7, 
+4052:                         HMDN,   1, 
+4053:                         Offset (0x78), 
+4054:                         TMP0,   8, 
+4055:                         Offset (0x80), 
+4056:                         Offset (0x81), 
+4057:                         HIID,   8, 
+4058:                         Offset (0x83), 
+4059:                         HFNI,   8, 
+4060:                         HSPD,   16, 
+4061:                         Offset (0x88), 
+4062:                         TSL0,   7, 
+4063:                         TSR0,   1, 
+4064:                         TSL1,   7, 
+4065:                         TSR1,   1, 
+4066:                         TSL2,   7, 
+4067:                         TSR2,   1, 
+4068:                         TSL3,   7, 
+4069:                         TSR3,   1, 
+4070:                         GC6T,   1, 
+4071:                         Offset (0x8D), 
+4072:                         HDAA,   3, 
+4073:                         HDAB,   3, 
+4074:                         HDAC,   2, 
+4075:                         Offset (0xB0), 
+4076:                         HDEN,   32, 
+4077:                         HDEP,   32, 
+4078:                         HDEM,   8, 
+4079:                         HDES,   8, 
+4080:                         Offset (0xC8), 
+4081:                         ATMX,   8, 
+4082:                         HWAT,   8, 
+4083:                         Offset (0xCC), 
+4084:                         PWMH,   8, 
+4085:                         PWML,   8, 
+4086:                         Offset (0xED), 
+4087:                             ,   4, 
+4088:                         HDDD,   1
+4089:                     }
+4090: 
+4091:                     Method (_INI, 0, NotSerialized)  // _INI: Initialize
+4092:                     {
+4093:                         If (\H8DR)
+4094:                         {
+4095:                             HSPA = 0x00
+4096:                         }
+4097:                         Else
+4098:                         {
+4099:                             \MBEC (0x05, 0xFE, 0x00)
+4100:                         }
+4101: 
+4102:                         \_SB.PCI0.LPC.EC.HKEY.WGIN ()
+4103:                     }
+4104: 
+4105:                     Name (_CRS, ResourceTemplate ()  // _CRS: Current Resource Settings
+4106:                     {
+4107:                         IO (Decode16,
+4108:                             0x0062,             // Range Minimum
+4109:                             0x0062,             // Range Maximum
+4110:                             0x01,               // Alignment
+4111:                             0x01,               // Length
+4112:                             )
+4113:                         IO (Decode16,
+4114:                             0x0066,             // Range Minimum
+4115:                             0x0066,             // Range Maximum
+4116:                             0x01,               // Alignment
+4117:                             0x01,               // Length
+4118:                             )
+4119:                     })
+4120:                     Method (LED, 2, NotSerialized)
+4121:                     {
+4122:                         Local0 = (Arg0 | Arg1)
+4123:                         If (\H8DR)
+4124:                         {
+4125:                             HLCL = Local0
+4126:                         }
+4127:                         Else
+4128:                         {
+4129:                             \WBEC (0x0C, Local0)
+4130:                         }
+4131:                     }
+4132: 
+4133:                     Name (BAON, 0x00)
+4134:                     Name (WBON, 0x00)
+4135:                     Method (BEEP, 1, NotSerialized)
+4136:                     {
+4137:                         If ((Arg0 == 0x05))
+4138:                         {
+4139:                             WBON = 0x00
+4140:                         }
+4141: 
+4142:                         Local2 = WBON /* \_SB_.PCI0.LPC_.EC__.WBON */
+4143:                         If (BAON)
+4144:                         {
+4145:                             If ((Arg0 == 0x00))
+4146:                             {
+4147:                                 BAON = 0x00
+4148:                                 If (WBON)
+4149:                                 {
+4150:                                     Local0 = 0x03
+4151:                                     Local1 = 0x08
+4152:                                 }
+4153:                                 Else
+4154:                                 {
+4155:                                     Local0 = 0x00
+4156:                                     Local1 = 0x00
+4157:                                 }
+4158:                             }
+4159:                             Else
+4160:                             {
+4161:                                 Local0 = 0xFF
+4162:                                 Local1 = 0xFF
+4163:                                 If ((Arg0 == 0x11))
+4164:                                 {
+4165:                                     WBON = 0x00
+4166:                                 }
+4167: 
+4168:                                 If ((Arg0 == 0x10))
+4169:                                 {
+4170:                                     WBON = 0x01
+4171:                                 }
+4172:                             }
+4173:                         }
+4174:                         Else
+4175:                         {
+4176:                             Local0 = Arg0
+4177:                             Local1 = 0xFF
+4178:                             If ((Arg0 == 0x0F))
+4179:                             {
+4180:                                 Local0 = Arg0
+4181:                                 Local1 = 0x08
+4182:                                 BAON = 0x01
+4183:                             }
+4184: 
+4185:                             If ((Arg0 == 0x11))
+4186:                             {
+4187:                                 Local0 = 0x00
+4188:                                 Local1 = 0x00
+4189:                                 WBON = 0x00
+4190:                             }
+4191: 
+4192:                             If ((Arg0 == 0x10))
+4193:                             {
+4194:                                 Local0 = 0x03
+4195:                                 Local1 = 0x08
+[BLOCK TRUNCATED AT 300 LINES]
+
+--- POWER: Device (BAT0) Lines 5178-5278 ---
+5178:                     Device (BAT0)
+5179:                     {
+5180:                         Name (_HID, EisaId ("PNP0C0A") /* Control Method Battery */)  // _HID: Hardware ID
+5181:                         Name (_UID, 0x00)  // _UID: Unique ID
+5182:                         Name (_PCL, Package (0x01)  // _PCL: Power Consumer List
+5183:                         {
+5184:                             \_SB
+5185:                         })
+5186:                         Name (B0ST, 0x00)
+5187:                         Name (BT0I, Package (0x0D)
+5188:                         {
+5189:                             0x00, 
+5190:                             0xFFFFFFFF, 
+5191:                             0xFFFFFFFF, 
+5192:                             0x01, 
+5193:                             0x2A30, 
+5194:                             0x00, 
+5195:                             0x00, 
+5196:                             0x01, 
+5197:                             0x01, 
+5198:                             "", 
+5199:                             "", 
+5200:                             "", 
+5201:                             ""
+5202:                         })
+5203:                         Name (BT0P, Package (0x04){})
+5204:                         Method (_STA, 0, NotSerialized)  // _STA: Status
+5205:                         {
+5206:                             If (\H8DR)
+5207:                             {
+5208:                                 B0ST = HB0A /* \_SB_.PCI0.LPC_.EC__.HB0A */
+5209:                             }
+5210:                             ElseIf ((\RBEC (0x38) & 0x80))
+5211:                             {
+5212:                                 B0ST = 0x01
+5213:                             }
+5214:                             Else
+5215:                             {
+5216:                                 B0ST = 0x00
+5217:                             }
+5218: 
+5219:                             If (B0ST)
+5220:                             {
+5221:                                 Return (0x1F)
+5222:                             }
+5223:                             Else
+5224:                             {
+5225:                                 Return (0x0F)
+5226:                             }
+5227:                         }
+5228: 
+5229:                         Method (_BIF, 0, NotSerialized)  // _BIF: Battery Information
+5230:                         {
+5231:                             Local7 = 0x00
+5232:                             Local6 = 0x0A
+5233:                             While ((!Local7 && Local6))
+5234:                             {
+5235:                                 If (HB0A)
+5236:                                 {
+5237:                                     If (((HB0S & 0x07) == 0x07))
+5238:                                     {
+5239:                                         Sleep (0x03E8)
+5240:                                         Local6--
+5241:                                     }
+5242:                                     Else
+5243:                                     {
+5244:                                         Local7 = 0x01
+5245:                                     }
+5246:                                 }
+5247:                                 Else
+5248:                                 {
+5249:                                     Local6 = 0x00
+5250:                                 }
+5251:                             }
+5252: 
+5253:                             Return (GBIF (0x00, BT0I, Local7))
+5254:                         }
+5255: 
+5256:                         Method (_BST, 0, NotSerialized)  // _BST: Battery Status
+5257:                         {
+5258:                             Local0 = (DerefOf (BT0I [0x00]) ^ 0x01)
+5259:                             Return (GBST (0x00, HB0S, Local0, BT0P))
+5260:                         }
+5261: 
+5262:                         Method (_BTP, 1, NotSerialized)  // _BTP: Battery Trip Point
+5263:                         {
+5264:                             HAM4 &= 0xEF
+5265:                             If (Arg0)
+5266:                             {
+5267:                                 Local1 = Arg0
+5268:                                 If (!DerefOf (BT0I [0x00]))
+5269:                                 {
+5270:                                     Divide (Local1, 0x0A, Local0, Local1)
+5271:                                 }
+5272: 
+5273:                                 HT0L = (Local1 & 0xFF)
+5274:                                 HT0H = ((Local1 >> 0x08) & 0xFF)
+5275:                                 HAM4 |= 0x10
+5276:                             }
+5277:                         }
+5278:                     }
+
+--- POWER: Device (BAT1) Lines 5280-5456 ---
+5280:                     Device (BAT1)
+5281:                     {
+5282:                         Name (_HID, EisaId ("PNP0C0A") /* Control Method Battery */)  // _HID: Hardware ID
+5283:                         Name (_UID, 0x01)  // _UID: Unique ID
+5284:                         Name (_PCL, Package (0x01)  // _PCL: Power Consumer List
+5285:                         {
+5286:                             \_SB
+5287:                         })
+5288:                         Name (B1ST, 0x00)
+5289:                         Name (SBLI, 0x01)
+5290:                         Name (XB1S, 0x00)
+5291:                         Name (BT1I, Package (0x0D)
+5292:                         {
+5293:                             0x00, 
+5294:                             0xFFFFFFFF, 
+5295:                             0xFFFFFFFF, 
+5296:                             0x01, 
+5297:                             0x2A30, 
+5298:                             0x00, 
+5299:                             0x00, 
+5300:                             0x01, 
+5301:                             0x01, 
+5302:                             "", 
+5303:                             "", 
+5304:                             "", 
+5305:                             ""
+5306:                         })
+5307:                         Name (BT1P, Package (0x04){})
+5308:                         Method (_STA, 0, NotSerialized)  // _STA: Status
+5309:                         {
+5310:                             If (\H8DR)
+5311:                             {
+5312:                                 If (HB1A)
+5313:                                 {
+5314:                                     B1ST = 0x01
+5315:                                     If (\BT2T)
+5316:                                     {
+5317:                                         If (SLUL)
+5318:                                         {
+5319:                                             SBLI = 0x01
+5320:                                             XB1S = 0x00
+5321:                                         }
+5322:                                         Else
+5323:                                         {
+5324:                                             SBLI = 0x00
+5325:                                             XB1S = 0x01
+5326:                                         }
+5327:                                     }
+5328:                                     Else
+5329:                                     {
+5330:                                         XB1S = 0x01
+5331:                                     }
+5332:                                 }
+5333:                                 Else
+5334:                                 {
+5335:                                     B1ST = 0x00
+5336:                                     If (\BT2T)
+5337:                                     {
+5338:                                         SBLI = 0x01
+5339:                                         XB1S = 0x00
+5340:                                     }
+5341:                                     Else
+5342:                                     {
+5343:                                         XB1S = 0x00
+5344:                                     }
+5345:                                 }
+5346:                             }
+5347:                             ElseIf ((\RBEC (0x39) & 0x80))
+5348:                             {
+5349:                                 B1ST = 0x01
+5350:                                 If (\BT2T)
+5351:                                 {
+5352:                                     If ((\RBEC (0x49) & 0x01))
+5353:                                     {
+5354:                                         SBLI = 0x01
+5355:                                         XB1S = 0x00
+5356:                                     }
+5357:                                     Else
+5358:                                     {
+5359:                                         SBLI = 0x00
+5360:                                         XB1S = 0x01
+5361:                                     }
+5362:                                 }
+5363:                                 Else
+5364:                                 {
+5365:                                     XB1S = 0x01
+5366:                                 }
+5367:                             }
+5368:                             Else
+5369:                             {
+5370:                                 B1ST = 0x00
+5371:                                 If (\BT2T)
+5372:                                 {
+5373:                                     SBLI = 0x01
+5374:                                     XB1S = 0x00
+5375:                                 }
+5376:                                 Else
+5377:                                 {
+5378:                                     XB1S = 0x00
+5379:                                 }
+5380:                             }
+5381: 
+5382:                             If (B1ST)
+5383:                             {
+5384:                                 If (XB1S)
+5385:                                 {
+5386:                                     Return (0x1F)
+5387:                                 }
+5388:                                 ElseIf (\WNTF)
+5389:                                 {
+5390:                                     Return (0x00)
+5391:                                 }
+5392:                                 Else
+5393:                                 {
+5394:                                     Return (0x1F)
+5395:                                 }
+5396:                             }
+5397:                             ElseIf (\WNTF)
+5398:                             {
+5399:                                 Return (0x00)
+5400:                             }
+5401:                             Else
+5402:                             {
+5403:                                 Return (0x0F)
+5404:                             }
+5405:                         }
+5406: 
+5407:                         Method (_BIF, 0, NotSerialized)  // _BIF: Battery Information
+5408:                         {
+5409:                             Local7 = 0x00
+5410:                             Local6 = 0x0A
+5411:                             While ((!Local7 && Local6))
+5412:                             {
+5413:                                 If (HB1A)
+5414:                                 {
+5415:                                     If (((HB1S & 0x07) == 0x07))
+5416:                                     {
+5417:                                         Sleep (0x03E8)
+5418:                                         Local6--
+5419:                                     }
+5420:                                     Else
+5421:                                     {
+5422:                                         Local7 = 0x01
+5423:                                     }
+5424:                                 }
+5425:                                 Else
+5426:                                 {
+5427:                                     Local6 = 0x00
+5428:                                 }
+5429:                             }
+5430: 
+5431:                             Return (GBIF (0x10, BT1I, Local7))
+5432:                         }
+5433: 
+5434:                         Method (_BST, 0, NotSerialized)  // _BST: Battery Status
+5435:                         {
+5436:                             Local0 = (DerefOf (BT1I [0x00]) ^ 0x01)
+5437:                             Return (GBST (0x10, HB1S, Local0, BT1P))
+5438:                         }
+5439: 
+5440:                         Method (_BTP, 1, NotSerialized)  // _BTP: Battery Trip Point
+5441:                         {
+5442:                             HAM4 &= 0xDF
+5443:                             If (Arg0)
+5444:                             {
+5445:                                 Local1 = Arg0
+5446:                                 If (!DerefOf (BT1I [0x00]))
+5447:                                 {
+5448:                                     Divide (Local1, 0x0A, Local0, Local1)
+5449:                                 }
+5450: 
+5451:                                 HT1L = (Local1 & 0xFF)
+5452:                                 HT1H = ((Local1 >> 0x08) & 0xFF)
+5453:                                 HAM4 |= 0x20
+5454:                             }
+5455:                         }
+5456:                     }
+
+--- POWER: Device (AC) Lines 5458-5486 ---
+5458:                     Device (AC)
+5459:                     {
+5460:                         Name (_HID, "ACPI0003" /* Power Source Device */)  // _HID: Hardware ID
+5461:                         Name (_UID, 0x00)  // _UID: Unique ID
+5462:                         Name (_PCL, Package (0x01)  // _PCL: Power Consumer List
+5463:                         {
+5464:                             \_SB
+5465:                         })
+5466:                         Method (_PSR, 0, NotSerialized)  // _PSR: Power Source
+5467:                         {
+5468:                             If (\H8DR)
+5469:                             {
+5470:                                 Return (HPAC) /* \_SB_.PCI0.LPC_.EC__.HPAC */
+5471:                             }
+5472:                             ElseIf ((\RBEC (0x46) & 0x10))
+5473:                             {
+5474:                                 Return (0x01)
+5475:                             }
+5476:                             Else
+5477:                             {
+5478:                                 Return (0x00)
+5479:                             }
+5480:                         }
+5481: 
+5482:                         Method (_STA, 0, NotSerialized)  // _STA: Status
+5483:                         {
+5484:                             Return (0x0F)
+5485:                         }
+5486:                     }
+
+--- GPU: Device (PEG0) Lines 6299-6308 ---
+6299:             Device (PEG0)
+6300:             {
+6301:                 Name (_ADR, 0x00010000)  // _ADR: Address
+6302:                 Name (_S3D, 0x03)  // _S3D: S3 Device State
+6303:                 Name (RID, 0x00)
+6304:                 Device (PEGP)
+6305:                 {
+6306:                     Name (_ADR, 0x00)  // _ADR: Address
+6307:                 }
+6308:             }
+
+--- GPU: Device (PEGP) Lines 6304-6307 ---
+6304:                 Device (PEGP)
+6305:                 {
+6306:                     Name (_ADR, 0x00)  // _ADR: Address
+6307:                 }
+
+--- GPU: Device (PEG1) Lines 6310-6317 ---
+6310:             Device (PEG1)
+6311:             {
+6312:                 Name (_ADR, 0x00010001)  // _ADR: Address
+6313:                 Device (PEGP)
+6314:                 {
+6315:                     Name (_ADR, 0x00)  // _ADR: Address
+6316:                 }
+6317:             }
+
+--- GPU: Device (PEGP) Lines 6313-6316 ---
+6313:                 Device (PEGP)
+6314:                 {
+6315:                     Name (_ADR, 0x00)  // _ADR: Address
+6316:                 }
+
+--- GPU: Device (PEG2) Lines 6319-6326 ---
+6319:             Device (PEG2)
+6320:             {
+6321:                 Name (_ADR, 0x00010002)  // _ADR: Address
+6322:                 Device (PEGP)
+6323:                 {
+6324:                     Name (_ADR, 0x00)  // _ADR: Address
+6325:                 }
+6326:             }
+
+--- GPU: Device (PEGP) Lines 6322-6325 ---
+6322:                 Device (PEGP)
+6323:                 {
+6324:                     Name (_ADR, 0x00)  // _ADR: Address
+6325:                 }
+
+--- GPU: Device (GFX0) Lines 6328-6332 ---
+6328:             Device (GFX0)
+6329:             {
+6330:                 Name (_ADR, 0x00020000)  // _ADR: Address
+6331:                 Name (RID, 0x00)
+6332:             }
+
+--- USB: Device (XHCI) Lines 8365-9266 ---
+8365:             Device (XHCI)
+8366:             {
+8367:                 Name (_ADR, 0x00140000)  // _ADR: Address
+8368:                 Name (_S3D, 0x03)  // _S3D: S3 Device State
+8369:                 Name (RID, 0x00)
+8370:                 OperationRegion (XHCB, PCI_Config, 0x00, 0x0100)
+8371:                 Field (XHCB, AnyAcc, NoLock, Preserve)
+8372:                 {
+8373:                     DVID,   16, 
+8374:                     Offset (0x40), 
+8375:                         ,   11, 
+8376:                     SWAI,   1, 
+8377:                     Offset (0x44), 
+8378:                         ,   12, 
+8379:                     SAIP,   2, 
+8380:                     Offset (0x48), 
+8381:                     Offset (0x74), 
+8382:                     D0D3,   2, 
+8383:                     Offset (0x75), 
+8384:                     PMEE,   1, 
+8385:                         ,   6, 
+8386:                     PMES,   1, 
+8387:                     Offset (0xA8), 
+8388:                         ,   13, 
+8389:                     MW13,   1, 
+8390:                     MW14,   1, 
+8391:                     Offset (0xAC), 
+8392:                     Offset (0xB0), 
+8393:                         ,   13, 
+8394:                     MB13,   1, 
+8395:                     MB14,   1, 
+8396:                     Offset (0xB4), 
+8397:                     Offset (0xD0), 
+8398:                     PR2,    32, 
+8399:                     PR2M,   32, 
+8400:                     PR3,    32, 
+8401:                     PR3M,   32
+8402:                 }
+8403: 
+8404:                 OperationRegion (XHCP, SystemMemory, (0xF8000000 + 0x000A0000), 0x0100)
+8405:                 Field (XHCP, AnyAcc, Lock, Preserve)
+8406:                 {
+8407:                     Offset (0x04), 
+8408:                     PDBM,   16, 
+8409:                     Offset (0x10), 
+8410:                     MBA1,   32
+8411:                 }
+8412: 
+8413:                 Name (XRST, Zero)
+8414:                 Name (_PR0, Package (0x01)  // _PR0: Power Resources for D0
+8415:                 {
+8416:                     \_SB.PCI0.LPC.EC.PUBS
+8417:                 })
+8418:                 Name (_PR1, Package (0x01)  // _PR1: Power Resources for D1
+8419:                 {
+8420:                     \_SB.PCI0.LPC.EC.PUBS
+8421:                 })
+8422:                 Name (_PR2, Package (0x01)  // _PR2: Power Resources for D2
+8423:                 {
+8424:                     \_SB.PCI0.LPC.EC.PUBS
+8425:                 })
+8426:                 Name (_PRW, Package (0x03)  // _PRW: Power Resources for Wake
+8427:                 {
+8428:                     0x6D, 
+8429:                     0x03, 
+8430:                     \_SB.PCI0.LPC.EC.PUBS
+8431:                 })
+8432:                 Method (CUID, 1, Serialized)
+8433:                 {
+8434:                     If ((Arg0 == ToUUID ("7c9512a9-1705-4cb4-af7d-506a2423ab71") /* Unknown UUID */))
+8435:                     {
+8436:                         Return (0x01)
+8437:                     }
+8438: 
+8439:                     Return (0x00)
+8440:                 }
+8441: 
+8442:                 Method (_S0W, 0, NotSerialized)  // _S0W: S0 Device Wake State
+8443:                 {
+8444:                     Return (0x03)
+8445:                 }
+8446: 
+8447:                 Method (_PS0, 0, Serialized)  // _PS0: Power State 0
+8448:                 {
+8449:                     If ((^DVID == 0xFFFF))
+8450:                     {
+8451:                         Return (Zero)
+8452:                     }
+8453: 
+8454:                     Local2 = ^MBA1 /* \_SB_.PCI0.XHCI.MBA1 */
+8455:                     Local1 = ^PDBM /* \_SB_.PCI0.XHCI.PDBM */
+8456:                     ^PDBM &= ~0x06
+8457:                     Local3 = ^D0D3 /* \_SB_.PCI0.XHCI.D0D3 */
+8458:                     ^D0D3 = 0x00
+8459:                     ^MBA1 = \XWMB
+8460:                     ^PDBM = (Local1 | 0x02)
+8461:                     OperationRegion (MCA1, SystemMemory, \XWMB, 0x9000)
+8462:                     Field (MCA1, DWordAcc, Lock, Preserve)
+8463:                     {
+8464:                         Offset (0x81C4), 
+8465:                             ,   2, 
+8466:                         UPSW,   2
+8467:                     }
+8468: 
+8469:                     UPSW = 0x00
+8470:                     ^PDBM &= ~0x02
+8471:                     ^MBA1 = Local2
+8472:                     ^PDBM = Local1
+8473:                 }
+8474: 
+8475:                 Method (_PS3, 0, Serialized)  // _PS3: Power State 3
+8476:                 {
+8477:                     Local1 = ^PDBM /* \_SB_.PCI0.XHCI.PDBM */
+8478:                     Local2 = ^MBA1 /* \_SB_.PCI0.XHCI.MBA1 */
+8479:                     ^PDBM &= ~0x06
+8480:                     ^D0D3 = 0x00
+8481:                     ^MBA1 = \XWMB
+8482:                     ^PDBM = (Local1 | 0x02)
+8483:                     ^PMES = 0x01
+8484:                     ^PMEE = 0x01
+8485:                     Local0 = \XWMB
+8486:                     OperationRegion (MCA1, SystemMemory, \XWMB, 0x9000)
+8487:                     Field (MCA1, DWordAcc, Lock, Preserve)
+8488:                     {
+8489:                         Offset (0x81C4), 
+8490:                             ,   2, 
+8491:                         UPSW,   2
+8492:                     }
+8493: 
+8494:                     UPSW = 0x03
+8495:                     ^PDBM &= ~0x02
+8496:                     ^D0D3 = 0x03
+8497:                     ^MBA1 = Local2
+8498:                     ^PDBM = Local1
+8499:                 }
+8500: 
+8501:                 Device (URTH)
+8502:                 {
+8503:                     Name (_ADR, 0x00)  // _ADR: Address
+8504:                     Device (HSP0)
+8505:                     {
+8506:                         Name (_ADR, 0x01)  // _ADR: Address
+8507:                     }
+8508: 
+8509:                     Device (HSP1)
+8510:                     {
+8511:                         Name (_ADR, 0x02)  // _ADR: Address
+8512:                     }
+8513: 
+8514:                     Device (HSP2)
+8515:                     {
+8516:                         Name (_ADR, 0x03)  // _ADR: Address
+8517:                     }
+8518: 
+8519:                     Device (HSP3)
+8520:                     {
+8521:                         Name (_ADR, 0x04)  // _ADR: Address
+8522:                     }
+8523: 
+8524:                     Device (HSP4)
+8525:                     {
+8526:                         Name (_ADR, 0x05)  // _ADR: Address
+8527:                     }
+8528: 
+8529:                     Device (HSP5)
+8530:                     {
+8531:                         Name (_ADR, 0x06)  // _ADR: Address
+8532:                     }
+8533: 
+8534:                     Device (HSP6)
+8535:                     {
+8536:                         Name (_ADR, 0x07)  // _ADR: Address
+8537:                     }
+8538: 
+8539:                     Device (HSP7)
+8540:                     {
+8541:                         Name (_ADR, 0x08)  // _ADR: Address
+8542:                         Device (WCAM)
+8543:                         {
+8544:                             Name (_ADR, 0x08)  // _ADR: Address
+8545:                         }
+8546:                     }
+8547: 
+8548:                     Device (HSP8)
+8549:                     {
+8550:                         Name (_ADR, 0x09)  // _ADR: Address
+8551:                     }
+8552: 
+8553:                     Device (HSP9)
+8554:                     {
+8555:                         Name (_ADR, 0x0A)  // _ADR: Address
+8556:                     }
+8557: 
+8558:                     Device (HSPA)
+8559:                     {
+8560:                         Name (_ADR, 0x0B)  // _ADR: Address
+8561:                     }
+8562: 
+8563:                     Device (HSPB)
+8564:                     {
+8565:                         Name (_ADR, 0x0C)  // _ADR: Address
+8566:                     }
+8567: 
+8568:                     Device (SSP0)
+8569:                     {
+8570:                         Name (_ADR, 0x11)  // _ADR: Address
+8571:                     }
+8572: 
+8573:                     Device (SSP1)
+8574:                     {
+8575:                         Name (_ADR, 0x12)  // _ADR: Address
+8576:                     }
+8577: 
+8578:                     Device (SSP2)
+8579:                     {
+8580:                         Name (_ADR, 0x13)  // _ADR: Address
+8581:                     }
+8582: 
+8583:                     Device (SSP3)
+8584:                     {
+8585:                         Name (_ADR, 0x14)  // _ADR: Address
+8586:                     }
+8587: 
+8588:                     Device (SSP4)
+8589:                     {
+8590:                         Name (_ADR, 0x15)  // _ADR: Address
+8591:                     }
+8592: 
+8593:                     Device (SSP5)
+8594:                     {
+8595:                         Name (_ADR, 0x16)  // _ADR: Address
+8596:                     }
+8597: 
+8598:                     Device (SSP6)
+8599:                     {
+8600:                         Name (_ADR, 0x17)  // _ADR: Address
+8601:                     }
+8602: 
+8603:                     Device (SSP7)
+8604:                     {
+8605:                         Name (_ADR, 0x18)  // _ADR: Address
+8606:                     }
+8607: 
+8608:                     Device (SSP8)
+8609:                     {
+8610:                         Name (_ADR, 0x19)  // _ADR: Address
+8611:                     }
+8612: 
+8613:                     Device (SSP9)
+8614:                     {
+8615:                         Name (_ADR, 0x1A)  // _ADR: Address
+8616:                     }
+8617:                 }
+8618: 
+8619:                 Scope (\)
+8620:                 {
+8621:                     Name (UPC0, Package (0x04)
+8622:                     {
+8623:                         0xFF, 
+8624:                         0x00, 
+8625:                         0x00, 
+8626:                         0x00
+8627:                     })
+8628:                     Name (PLD0, Buffer (0x10)
+8629:                     {
+8630:                         /* 0000 */  0x81, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,  // ........
+8631:                         /* 0008 */  0x99, 0x11, 0x80, 0x00, 0x03, 0x00, 0x00, 0x00   // ........
+8632:                     })
+8633:                     Name (UPC1, Package (0x04)
+8634:                     {
+8635:                         0xFF, 
+8636:                         0x00, 
+8637:                         0x00, 
+8638:                         0x00
+8639:                     })
+8640:                     Name (PLD1, Buffer (0x10)
+8641:                     {
+8642:                         /* 0000 */  0x81, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,  // ........
+8643:                         /* 0008 */  0x91, 0x12, 0x00, 0x01, 0x03, 0x00, 0x00, 0x00   // ........
+8644:                     })
+8645:                     Name (UPC2, Package (0x04)
+8646:                     {
+8647:                         0xFF, 
+8648:                         0xFF, 
+8649:                         0x00, 
+8650:                         0x00
+8651:                     })
+8652:                     Name (PLD2, Buffer (0x10)
+8653:                     {
+8654:                         /* 0000 */  0x81, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,  // ........
+8655:                         /* 0008 */  0x30, 0x1C, 0x80, 0x01, 0x03, 0x00, 0x00, 0x00   // 0.......
+8656:                     })
+8657:                     Name (UPC3, Package (0x04)
+8658:                     {
+8659:                         0xFF, 
+8660:                         0x00, 
+8661:                         0x00, 
+8662:                         0x00
+8663:                     })
+8664:                     Name (PLD3, Buffer (0x10)
+8665:                     {
+[BLOCK TRUNCATED AT 300 LINES]
+
+--- AUDIO: Device (HDEF) Lines 9268-9283 ---
+9268:             Device (HDEF)
+9269:             {
+9270:                 Name (_ADR, 0x001F0003)  // _ADR: Address
+9271:                 Name (_S3D, 0x03)  // _S3D: S3 Device State
+9272:                 Name (RID, 0x00)
+9273:                 Method (_DSM, 4, NotSerialized)  // _DSM: Device-Specific Method
+9274:                 {
+9275:                     ADBG ("HDAS _DSM")
+9276:                     If (PCIC (Arg0))
+9277:                     {
+9278:                         Return (PCID (Arg0, Arg1, Arg2, Arg3))
+9279:                     }
+9280: 
+9281:                     Return (0x00)
+9282:                 }
+9283:             }
+
+[KEYWORD CONTEXT]
+
+--- Lines 1607-1619 ---
+1607:             }
+1608:         }
+1609: 
+1610:         Device (LNKA)
+1611:         {
+1612:             Name (_HID, EisaId ("PNP0C0F") /* PCI Interrupt Link Device */)  // _HID: Hardware ID
+1613:             Name (_UID, 0x01)  // _UID: Unique ID
+1614:             Method (_STA, 0, NotSerialized)  // _STA: Status
+1615:             {
+1616:                 If (!VPIR (PARC))
+1617:                 {
+1618:                     Return (0x09)
+1619:                 }
+
+--- Lines 1637-1647 ---
+1637:             {
+1638:                 IRQ (Level, ActiveLow, Shared, _Y00)
+1639:                     {}
+1640:             })
+1641:             CreateWordField (BUFA, \_SB.LNKA._Y00._INT, IRA1)  // _INT: Interrupts
+1642:             Method (_CRS, 0, NotSerialized)  // _CRS: Current Resource Settings
+1643:             {
+1644:                 Local0 = (PARC & 0x8F)
+1645:                 If (VPIR (Local0))
+1646:                 {
+1647:                     IRA1 = (0x01 << Local0)
+
+--- Lines 1664-1676 ---
+1664:             }
+1665:         }
+1666: 
+1667:         Device (LNKB)
+1668:         {
+1669:             Name (_HID, EisaId ("PNP0C0F") /* PCI Interrupt Link Device */)  // _HID: Hardware ID
+1670:             Name (_UID, 0x02)  // _UID: Unique ID
+1671:             Method (_STA, 0, NotSerialized)  // _STA: Status
+1672:             {
+1673:                 If (!VPIR (PBRC))
+1674:                 {
+1675:                     Return (0x09)
+1676:                 }
+
+--- Lines 1694-1704 ---
+1694:             {
+1695:                 IRQ (Level, ActiveLow, Shared, _Y01)
+1696:                     {}
+1697:             })
+1698:             CreateWordField (BUFB, \_SB.LNKB._Y01._INT, IRB1)  // _INT: Interrupts
+1699:             Method (_CRS, 0, NotSerialized)  // _CRS: Current Resource Settings
+1700:             {
+1701:                 Local0 = (PBRC & 0x8F)
+1702:                 If (VPIR (Local0))
+1703:                 {
+1704:                     IRB1 = (0x01 << Local0)
+
+--- Lines 1721-1733 ---
+1721:             }
+1722:         }
+1723: 
+1724:         Device (LNKC)
+1725:         {
+1726:             Name (_HID, EisaId ("PNP0C0F") /* PCI Interrupt Link Device */)  // _HID: Hardware ID
+1727:             Name (_UID, 0x03)  // _UID: Unique ID
+1728:             Method (_STA, 0, NotSerialized)  // _STA: Status
+1729:             {
+1730:                 If (!VPIR (PCRC))
+1731:                 {
+1732:                     Return (0x09)
+1733:                 }
+
+--- Lines 1751-1761 ---
+1751:             {
+1752:                 IRQ (Level, ActiveLow, Shared, _Y02)
+1753:                     {}
+1754:             })
+1755:             CreateWordField (BUFC, \_SB.LNKC._Y02._INT, IRC1)  // _INT: Interrupts
+1756:             Method (_CRS, 0, NotSerialized)  // _CRS: Current Resource Settings
+1757:             {
+1758:                 Local0 = (PCRC & 0x8F)
+1759:                 If (VPIR (Local0))
+1760:                 {
+1761:                     IRC1 = (0x01 << Local0)
+
+--- Lines 1778-1790 ---
+1778:             }
+1779:         }
+1780: 
+1781:         Device (LNKD)
+1782:         {
+1783:             Name (_HID, EisaId ("PNP0C0F") /* PCI Interrupt Link Device */)  // _HID: Hardware ID
+1784:             Name (_UID, 0x04)  // _UID: Unique ID
+1785:             Method (_STA, 0, NotSerialized)  // _STA: Status
+1786:             {
+1787:                 If (!VPIR (PDRC))
+1788:                 {
+1789:                     Return (0x09)
+1790:                 }
+
+--- Lines 1808-1818 ---
+1808:             {
+1809:                 IRQ (Level, ActiveLow, Shared, _Y03)
+1810:                     {}
+1811:             })
+1812:             CreateWordField (BUFD, \_SB.LNKD._Y03._INT, IRD1)  // _INT: Interrupts
+1813:             Method (_CRS, 0, NotSerialized)  // _CRS: Current Resource Settings
+1814:             {
+1815:                 Local0 = (PDRC & 0x8F)
+1816:                 If (VPIR (Local0))
+1817:                 {
+1818:                     IRD1 = (0x01 << Local0)
+
+--- Lines 1835-1847 ---
+1835:             }
+1836:         }
+1837: 
+1838:         Device (LNKE)
+1839:         {
+1840:             Name (_HID, EisaId ("PNP0C0F") /* PCI Interrupt Link Device */)  // _HID: Hardware ID
+1841:             Name (_UID, 0x05)  // _UID: Unique ID
+1842:             Method (_STA, 0, NotSerialized)  // _STA: Status
+1843:             {
+1844:                 If (!VPIR (PERC))
+1845:                 {
+1846:                     Return (0x09)
+1847:                 }
+
+--- Lines 1865-1875 ---
+1865:             {
+1866:                 IRQ (Level, ActiveLow, Shared, _Y04)
+1867:                     {}
+1868:             })
+1869:             CreateWordField (BUFE, \_SB.LNKE._Y04._INT, IRE1)  // _INT: Interrupts
+1870:             Method (_CRS, 0, NotSerialized)  // _CRS: Current Resource Settings
+1871:             {
+1872:                 Local0 = (PERC & 0x8F)
+1873:                 If (VPIR (Local0))
+1874:                 {
+1875:                     IRE1 = (0x01 << Local0)
+
+--- Lines 1892-1904 ---
+1892:             }
+1893:         }
+1894: 
+1895:         Device (LNKF)
+1896:         {
+1897:             Name (_HID, EisaId ("PNP0C0F") /* PCI Interrupt Link Device */)  // _HID: Hardware ID
+1898:             Name (_UID, 0x06)  // _UID: Unique ID
+1899:             Method (_STA, 0, NotSerialized)  // _STA: Status
+1900:             {
+1901:                 If (!VPIR (PFRC))
+1902:                 {
+1903:                     Return (0x09)
+1904:                 }
+
+--- Lines 1922-1932 ---
+1922:             {
+1923:                 IRQ (Level, ActiveLow, Shared, _Y05)
+1924:                     {}
+1925:             })
+1926:             CreateWordField (BUFF, \_SB.LNKF._Y05._INT, IRF1)  // _INT: Interrupts
+1927:             Method (_CRS, 0, NotSerialized)  // _CRS: Current Resource Settings
+1928:             {
+1929:                 Local0 = (PFRC & 0x8F)
+1930:                 If (VPIR (Local0))
+1931:                 {
+1932:                     IRF1 = (0x01 << Local0)
+
+--- Lines 1949-1961 ---
+1949:             }
+1950:         }
+1951: 
+1952:         Device (LNKG)
+1953:         {
+1954:             Name (_HID, EisaId ("PNP0C0F") /* PCI Interrupt Link Device */)  // _HID: Hardware ID
+1955:             Name (_UID, 0x07)  // _UID: Unique ID
+1956:             Method (_STA, 0, NotSerialized)  // _STA: Status
+1957:             {
+1958:                 If (!VPIR (\_SB.PCI0.LPC.PIRG))
+1959:                 {
+1960:                     Return (0x09)
+1961:                 }
+
+--- Lines 1979-1989 ---
+1979:             {
+1980:                 IRQ (Level, ActiveLow, Shared, _Y06)
+1981:                     {}
+1982:             })
+1983:             CreateWordField (BUFG, \_SB.LNKG._Y06._INT, IRG1)  // _INT: Interrupts
+1984:             Method (_CRS, 0, NotSerialized)  // _CRS: Current Resource Settings
+1985:             {
+1986:                 Local0 = (\_SB.PCI0.LPC.PIRG & 0x8F)
+1987:                 If (VPIR (Local0))
+1988:                 {
+1989:                     IRG1 = (0x01 << Local0)
+
+--- Lines 2006-2018 ---
+2006:             }
+2007:         }
+2008: 
+2009:         Device (LNKH)
+2010:         {
+2011:             Name (_HID, EisaId ("PNP0C0F") /* PCI Interrupt Link Device */)  // _HID: Hardware ID
+2012:             Name (_UID, 0x08)  // _UID: Unique ID
+2013:             Method (_STA, 0, NotSerialized)  // _STA: Status
+2014:             {
+2015:                 If (!VPIR (PHRC))
+2016:                 {
+2017:                     Return (0x09)
+2018:                 }
+
+--- Lines 2036-2046 ---
+2036:             {
+2037:                 IRQ (Level, ActiveLow, Shared, _Y07)
+2038:                     {}
+2039:             })
+2040:             CreateWordField (BUFH, \_SB.LNKH._Y07._INT, IRH1)  // _INT: Interrupts
+2041:             Method (_CRS, 0, NotSerialized)  // _CRS: Current Resource Settings
+2042:             {
+2043:                 Local0 = (PHRC & 0x8F)
+2044:                 If (VPIR (Local0))
+2045:                 {
+2046:                     IRH1 = (0x01 << Local0)
+
+--- Lines 2086-2096 ---
+2086:             Return (Local0)
+2087:         }
+2088: 
+2089:         Device (MEM)
+2090:         {
+2091:             Name (_HID, EisaId ("PNP0C01") /* System Board */)  // _HID: Hardware ID
+2092:             Name (MEMS, ResourceTemplate ()
+2093:             {
+2094:                 Memory32Fixed (ReadWrite,
+2095:                     0x00000000,         // Address Base
+2096:                     0x000A0000,         // Address Length
+
+--- Lines 2184-2194 ---
+2184:             CreateBitField (MEMS, \_SB.MEM._Y11._RW, ME4W)  // _RW_: Read-Write Status
+2185:             CreateBitField (MEMS, \_SB.MEM._Y12._RW, ME8W)  // _RW_: Read-Write Status
+2186:             CreateBitField (MEMS, \_SB.MEM._Y13._RW, MECW)  // _RW_: Read-Write Status
+2187:             CreateDWordField (MEMS, \_SB.MEM._Y14._BAS, MEB1)  // _BAS: Base Address
+2188:             CreateDWordField (MEMS, \_SB.MEM._Y14._LEN, MEL1)  // _LEN: Length
+2189:             Method (_CRS, 0, NotSerialized)  // _CRS: Current Resource Settings
+2190:             {
+2191:                 Local0 = (\_SB.PCI0.PAM1 & 0x03)
+2192:                 If (Local0)
+2193:                 {
+2194:                     MC0L = 0x4000
+
+--- Lines 2313-2323 ---
+2313:             }
+2314:         }
+2315: 
+2316:         Device (LID)
+2317:         {
+2318:             Name (_HID, EisaId ("PNP0C0D") /* Lid Device */)  // _HID: Hardware ID
+2319:             Method (_LID, 0, NotSerialized)  // _LID: Lid Status
+2320:             {
+2321:                 If (((\ILNF == 0x00) && (\PLUX == 0x00)))
+2322:                 {
+2323:                     If (\H8DR)
+
+--- Lines 2395-2405 ---
+2395:             }
+2396:         }
+2397: 
+2398:         Device (SLPB)
+2399:         {
+2400:             Name (_HID, EisaId ("PNP0C0E") /* Sleep Button Device */)  // _HID: Hardware ID
+2401:             Method (_PRW, 0, NotSerialized)  // _PRW: Power Resources for Wake
+2402:             {
+2403:                 Return (Package (0x02)
+2404:                 {
+2405:                     0x17, 
+
+--- Lines 2432-2442 ---
+2432:         }
+2433: 
+2434:         Device (PCI0)
+2435:         {
+2436:             Name (_BBN, 0x00)  // _BBN: BIOS Bus Number
+2437:             Name (_ADR, 0x00)  // _ADR: Address
+2438:             Name (RID, 0x00)
+2439:             Name (_S3D, 0x02)  // _S3D: S3 Device State
+2440:             Name (LRRT, Package (0x1F)
+2441:             {
+2442:                 Package (0x04)
+
+--- Lines 2949-2960 ---
+2949:                     ADBG ("8259 mode")
+2950:                     Return (LRRT) /* \_SB_.PCI0.LRRT */
+2951:                 }
+[KEYWORD CONTEXT TRUNCATED]
